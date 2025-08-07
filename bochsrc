@@ -1,0 +1,32 @@
+# 64 位 Bochs 配置 + GUI
+megs: 32
+cpu: count=1, ips=10000000, model=corei7_sandy_bridge_2600k, msrs="msrs.def"
+#cpuid: fsgsbase=1
+
+
+
+# 启动顺序
+boot: cdrom                   # 这里示范从光盘（ISO）启动
+
+# 使用 ISO 镜像（例如GRUB Multiboot2）
+ata0-master: type=cdrom, path="build/kernel.iso", status=inserted
+
+# GUI显示
+display_library: x, options="gui_debug"
+# display_library: nogui
+
+# xchg bx, bx 断点
+magic_break: enabled=1
+
+# com1: enabled=1, mode=term, dev=/dev/tty10
+com1: enabled=1, mode=file, dev=/home/zhugs/oskernel_learn/kernel-learn/com1_log
+
+debugger_log: bochs_debug_log
+
+# 关闭鼠标（可选）
+mouse: enabled=0
+
+# 鼠标键盘
+keyboard: type=mf
+
+
